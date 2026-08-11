@@ -1,0 +1,62 @@
+{
+  "dataRoles": [
+    {
+      "displayName": "Chave / Filtro de Categoria",
+      "name": "category",
+      "kind": "Grouping"
+    },
+    {
+      "displayName": "Métricas / Quantidades",
+      "name": "measure",
+      "kind": "Measure"
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "table": {
+        "rows": {
+          "select": [
+            {
+              "for": {
+                "in": "category"
+              }
+            },
+            {
+              "for": {
+                "in": "measure"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "privileges": [
+    {
+      "name": "WebAccess",
+      "essential": true,
+      "parameters": [
+        "https://firestore.googleapis.com",
+        "https://identitytoolkit.googleapis.com",
+        "https://securetoken.googleapis.com",
+        "https://www.googleapis.com"
+      ]
+    }
+  ],
+  "supportsHighlight": true,
+  "objects": {
+    "visualSettings": {
+      "displayName": "Configurações do Visual Mundial",
+      "properties": {
+        "autoRefreshInterval": {
+          "displayName": "Intervalo de Auto-Refresh (segundos)",
+          "type": { "numeric": true }
+        },
+        "themeColor": {
+          "displayName": "Cor Principal",
+          "type": { "fill": { "solid": { "color": true } } }
+        }
+      }
+    }
+  }
+}

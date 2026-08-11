@@ -1,0 +1,232 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and permissions",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["Admin", "Supervisor", "Operador"] },
+        "status": { "type": "string", "enum": ["Ativo", "Inativo"] },
+        "lastAccess": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "role", "status", "lastAccess"]
+    },
+    "SacRecord": {
+      "title": "SAC Record",
+      "description": "Quality control record for products",
+      "type": "object",
+      "properties": {
+        "barcode": { "type": "string" },
+        "sku": { "type": "string" },
+        "productName": { "type": "string" },
+        "supplier": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "condition": { "type": "string", "enum": ["Bom", "Danificado", "Avariado", ""] },
+        "arrivalLocation": { "type": "string" },
+        "observations": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["barcode", "sku", "productName", "supplier", "quantity", "condition", "arrivalLocation", "createdAt", "createdBy"]
+    },
+    "Colaborador": {
+      "title": "Colaborador",
+      "description": "Employee information",
+      "type": "object",
+      "properties": {
+        "setor": { "type": "string" },
+        "funcao": { "type": "string" },
+        "matricula": { "type": "string" },
+        "nome": { "type": "string" },
+        "natureza": { "type": "string" },
+        "admissao": { "type": "string" },
+        "turno": { "type": "string", "enum": ["T1", "T2", "T3"] },
+        "status": { "type": "string" }
+      },
+      "required": ["setor", "funcao", "matricula", "nome", "turno", "status"]
+    },
+    "PresencaDiaria": {
+      "title": "Presença Diária",
+      "description": "Daily attendance record",
+      "type": "object",
+      "properties": {
+        "data": { "type": "string", "format": "date" },
+        "matricula": { "type": "integer" },
+        "statusDia": { "type": "string" },
+        "justificativa": { "type": "string" }
+      },
+      "required": ["data", "matricula", "statusDia"]
+    },
+    "Modification": {
+      "title": "Modification Log",
+      "description": "Audit logs for system changes",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date-time" },
+        "user": { "type": "string" },
+        "action": { "type": "string" },
+        "segment": { "type": "string" },
+        "details": { "type": "string" }
+      },
+      "required": ["date", "user", "action", "segment"]
+    },
+    "AvariaRecord": {
+      "title": "Avaria Record",
+      "description": "Control of damaged items in operations",
+      "type": "object",
+      "properties": {
+        "productName": { "type": "string" },
+        "sku": { "type": "string" },
+        "barcode": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "description": { "type": "string" },
+        "shelfLocation": { "type": "string" },
+        "status": { "type": "string", "enum": ["Em Análise", "Descarte Autorizado", "Recondicionado", "Devolução ao Fornecedor"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "operator": { "type": "string" }
+      },
+      "required": ["productName", "sku", "barcode", "quantity", "description", "status", "createdAt", "operator"]
+    },
+    "DevolucaoRecord": {
+      "title": "Devolucao Record",
+      "description": "Control of returned goods/reverse logistics",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "productName": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "reason": { "type": "string" },
+        "destination": { "type": "string", "enum": ["Estoque Ativo", "Descarte", "Devolução ao Fornecedor"] },
+        "status": { "type": "string", "enum": ["Em Auditoria", "Reembolso Autorizado", "Pedido Recusado"] },
+        "observations": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "operator": { "type": "string" }
+      },
+      "required": ["customerName", "invoiceNumber", "productName", "quantity", "reason", "destination", "status", "createdAt", "operator"]
+    },
+    "ImportRecord": {
+      "title": "Import Record",
+      "description": "Control of imported container deliveries and sea freight receipts",
+      "type": "object",
+      "properties": {
+        "containerNumber": { "type": "string" },
+        "billOfLading": { "type": "string" },
+        "originCountry": { "type": "string" },
+        "shipper": { "type": "string" },
+        "customsChannel": { "type": "string", "enum": ["Verde", "Amarelo", "Vermelho", "Cinza"] },
+        "destinationWarehouse": { "type": "string" },
+        "containerSize": { "type": "string", "enum": ["20ft", "40ft", "40ft HC"] },
+        "unloadedAt": { "type": "string", "format": "date-time" },
+        "observations": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "operator": { "type": "string" }
+      },
+      "required": ["containerNumber", "billOfLading", "shipper", "customsChannel", "containerSize", "createdAt", "operator"]
+    },
+    "TerceiroReceipt": {
+      "title": "Terceiro Receipt",
+      "description": "Receipt control for third-party/supplier products",
+      "type": "object",
+      "properties": {
+        "supplier": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "productName": { "type": "string" },
+        "palletsCount": { "type": "integer" },
+        "boxesCount": { "type": "integer" },
+        "receivingDock": { "type": "string" },
+        "status": { "type": "string", "enum": ["Em Inspeção", "Aprovado / Armazenado", "Rejeitado / Devolvido"] },
+        "observations": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "operator": { "type": "string" }
+      },
+      "required": ["supplier", "invoiceNumber", "productName", "palletsCount", "boxesCount", "status", "createdAt", "operator"]
+    },
+    "ProductivityRecord": {
+      "title": "Productivity Record",
+      "description": "Shift productivity records for operators with audit lastro",
+      "type": "object",
+      "properties": {
+        "operatorName": { "type": "string" },
+        "activityType": { "type": "string" },
+        "completedTasksCount": { "type": "integer" },
+        "hoursWorked": { "type": "integer" },
+        "rating": { "type": "string", "enum": ["Ótimo", "Dentro do Esperado", "Atenção"] },
+        "sector": { "type": "string" },
+        "sectorDetails": { "type": "string" },
+        "lastroRef": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "dateString": { "type": "string" }
+      },
+      "required": ["operatorName", "activityType", "completedTasksCount", "hoursWorked", "rating", "createdAt", "dateString"]
+    },
+    "MontagemOrder": {
+      "title": "Montagem Order",
+      "description": "Logistics kits and bundle assembly operational orders",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string" },
+        "kitName": { "type": "string" },
+        "itemsFormula": { "type": "string" },
+        "quantityPlanned": { "type": "integer" },
+        "quantityAssembled": { "type": "integer" },
+        "deadlineStr": { "type": "string" },
+        "status": { "type": "string", "enum": ["Fila de Espera", "Linha Ativa", "Concluta / Estoque"] },
+        "operatorTeam": { "type": "string" },
+        "observations": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "kitName", "itemsFormula", "quantityPlanned", "quantityAssembled", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/sacRecords/{recordId}": {
+      "schema": "SacRecord",
+      "description": "Product quality records"
+    },
+    "/colaboradores/{colabId}": {
+      "schema": "Colaborador",
+      "description": "Employee database"
+    },
+    "/presencasDiarias/{presencaId}": {
+      "schema": "PresencaDiaria",
+      "description": "Attendance logs"
+    },
+    "/modifications/{logId}": {
+      "schema": "Modification",
+      "description": "Audit trails"
+    },
+    "/avarias_control/{avariaId}": {
+      "schema": "AvariaRecord",
+      "description": "Control logs of damaged inventory items"
+    },
+    "/devolucoes_control/{devolucaoId}": {
+      "schema": "DevolucaoRecord",
+      "description": "Control logs of returned goods and reverse logistics"
+    },
+    "/receipts_importados/{importId}": {
+      "schema": "ImportRecord",
+      "description": "Control logs of container and sea freight imports"
+    },
+    "/receipts_terceiros/{receiptId}": {
+      "schema": "TerceiroReceipt",
+      "description": "Receiving logs of third-party supplier products"
+    },
+    "/produtividade_control/{prodId}": {
+      "schema": "ProductivityRecord",
+      "description": "Operator shift productivity records"
+    },
+    "/montagem_control/{montagemId}": {
+      "schema": "MontagemOrder",
+      "description": "Bundling kit assembly operational orders"
+    }
+  }
+}

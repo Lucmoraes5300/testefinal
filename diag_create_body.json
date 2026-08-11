@@ -1,0 +1,16 @@
+{
+  "name": "projects/gerenciadorhoras-mundial/databases/(default)/documents/diagnostic_probe/YxIpzMcSypmDIKs2nF3U",
+  "fields": {
+    "probe": {
+      "stringValue": "probe-2026-08-11"
+    },
+    "source": {
+      "stringValue": "frontend_diagnostic"
+    },
+    "createdAt": {
+      "timestampValue": "2026-08-11T00:00:00Z"
+    }
+  },
+  "createTime": "2026-08-11T12:50:08.461560Z",
+  "updateTime": "2026-08-11T12:50:08.461560Z"
+}

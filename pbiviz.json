@@ -1,0 +1,25 @@
+{
+  "visual": {
+    "name": "mundialDistribuidoraVisual",
+    "displayName": "Mundial Distribuidora - Visual Nativo Power BI",
+    "guid": "MundialDistribuidoraVisual1002343883485",
+    "visualClassName": "Visual",
+    "version": "1.0.0.0",
+    "description": "Visual nativo customizado do Power BI para gestão corporativa e logística da Mundial Distribuidora com sincronização Firestore REST em tempo real e fila de lote.",
+    "supportUrl": "https://mundialdistribuidora.com.br",
+    "gitHubUrl": "https://github.com/Lucmoraes5300/SITE-MUNDIAL"
+  },
+  "apiVersion": "5.3.0",
+  "author": {
+    "name": "Mundial Distribuidora",
+    "email": "luccasmoraes5300@gmail.com"
+  },
+  "assets": {
+    "icon": "assets/icon.png"
+  },
+  "externalJS": [],
+  "style": "src/visual.less",
+  "capabilities": "capabilities.json",
+  "dependencies": null,
+  "stringResources": []
+}
